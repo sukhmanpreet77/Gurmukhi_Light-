@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Gurmukhi Light — ਗੁਰਮੁਖੀ ਰੌਸ਼ਨੀ</title>
+<meta name="description" content="Gurmukhi Light: post-ready Punjabi captions in Gurmukhi script with transliteration, English meaning, and hashtags." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&family=Noto+Serif+Gurmukhi:wght@500;600;700&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef1f8; --ink:#101a33; --muted:#5a6580;
+    --line:#dde3f0; --blue:#1b2a5e; --blue-ink:#ffffff; --kesari:#f07800; --kesari-soft:#fff0e0;
+    --gold:#e8a317; --good:#177245; --radius:18px;
+    --shadow:0 10px 30px rgba(16,26,51,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1024; --surface:#131c3a; --surface2:#0f1730; --ink:#eef1fb; --muted:#a6b0cc;
+      --line:#26325c; --blue:#f07800; --blue-ink:#1a0e00; --kesari:#ff9a2e; --kesari-soft:#2a1c08;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo","Noto Sans Gurmukhi",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  .pa{font-family:"Noto Sans Gurmukhi","Archivo",sans-serif}
+  .serif-pa{font-family:"Noto Serif Gurmukhi","Noto Sans Gurmukhi",serif}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--kesari);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#101d4d 0%,#1b2a5e 55%,#3a2a63 100%);color:#fff}
+  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,#ffb347 0%,#f07800 45%,rgba(240,120,0,0) 72%);opacity:.85;pointer-events:none}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding-top:52px;padding-bottom:46px;align-items:center}
+  .hero h1{margin:0;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .pa{display:block;font-size:clamp(2.3rem,6vw,3.9rem);color:#ffb347;line-height:1.25}
+  .hero p.lede{margin:16px 0 0;font-size:1.06rem;line-height:1.6;color:#d7def5;max-width:34rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hero-stats span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;color:#fff}
+  .today{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);padding:24px;backdrop-filter:blur(4px)}
+  .today .label{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb347}
+  .today .line{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.5;font-weight:600;margin:12px 0 6px}
+  .today .trans{font-style:italic;color:#d7def5;margin:0}
+  .today .eng{color:#aebadd;margin:6px 0 0;line-height:1.55}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:.95rem;transition:transform .12s ease,opacity .12s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-kesari{background:var(--kesari);color:#fff}
+  .btn-light{background:#fff;color:#16235c}
+  .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .today .btn{margin-top:18px}
+  .btn svg{width:17px;height:17px;flex:none}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:320px 1fr;gap:28px;padding:34px 0 10px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .controls{position:sticky;top:18px}
+  .controls h2,.section-title{margin:0 0 4px;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+  .controls .sub{margin:0 0 18px;color:var(--muted);font-size:.92rem;line-height:1.5}
+  .field-label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+  .field-label:first-of-type{margin-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:600;font-size:.92rem;min-height:40px}
+  .chip .en{color:var(--muted);font-weight:500;font-size:.82rem;margin-left:5px}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+  .chip[aria-pressed="true"] .en{color:inherit;opacity:.75}
+  .search{position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+  .search input{width:100%;padding:12px 14px 12px 40px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;min-height:44px}
+  .toggles{display:grid;gap:4px}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;cursor:pointer;font-weight:600;font-size:.95rem;min-height:44px}
+  .toggle small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:1px}
+  .toggle input{appearance:none;width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .15s;margin:0}
+  .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .15s}
+  .toggle input:checked{background:var(--kesari)}
+  .toggle input:checked::after{left:23px}
+  .generate{width:100%;justify-content:center;margin-top:22px;font-size:1.02rem;padding:14px}
+  .fav-row{display:flex;gap:8px;margin-top:10px}
+  .fav-row .btn{flex:1;justify-content:center;font-size:.86rem;padding:10px 6px;white-space:nowrap}
+
+  /* ---------- results ---------- */
+  .results-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:4px 0 16px}
+  .results-head h2{margin:0;font-size:1.35rem;font-weight:800}
+  .results-head p{margin:0;color:var(--muted);font-size:.92rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .card .tag{align-self:flex-start;background:var(--kesari-soft);color:var(--kesari);font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 11px}
+  .card .gurmukhi{font-size:1.42rem;line-height:1.55;font-weight:600;margin:14px 0 4px}
+  .card .trans{font-style:italic;color:var(--muted);margin:0;line-height:1.5}
+  .card .eng{color:var(--muted);margin:7px 0 0;line-height:1.55;font-size:.95rem}
+  .card .tags{color:var(--kesari);font-size:.85rem;font-weight:600;margin:12px 0 0;line-height:1.6;word-break:break-word}
+  .card .actions{display:flex;gap:8px;margin-top:auto;padding-top:18px}
+  .card .copy{flex:1;justify-content:center;background:var(--blue);color:var(--blue-ink)}
+  .card .copy.copied{background:var(--good);color:#fff}
+  .heart{width:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;color:var(--muted)}
+  .heart svg{width:19px;height:19px}
+  .heart[aria-pressed="true"]{color:#e0245e;border-color:#e0245e;background:rgba(224,36,94,.08)}
+  .heart[aria-pressed="true"] svg{fill:#e0245e}
+  .empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted);background:var(--surface)}
+  .empty .pa{font-size:1.4rem;color:var(--ink);display:block;margin-bottom:8px;font-weight:600}
+  .more-row{display:flex;justify-content:center;margin:26px 0 6px}
+
+  /* ---------- builder ---------- */
+  .builder{margin:44px 0 0}
+  .builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+  .builder textarea,.builder input[type="text"]{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;padding:12px 14px}
+  .builder textarea{font-size:1.25rem;line-height:1.6;min-height:96px;resize:vertical}
+  .builder .hint{color:var(--muted);font-size:.86rem;line-height:1.55;margin:8px 0 0}
+  .kbd{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .kbd button{min-width:42px;min-height:42px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-size:1.1rem}
+  .kbd button:active{background:var(--kesari-soft)}
+  .kbd .sep{flex-basis:100%;height:0}
+  .preview{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;line-height:1.65;font-size:1.02rem;min-height:150px;word-break:break-word}
+  .preview .placeholder{color:var(--muted)}
+
+  footer{margin:56px 0 0;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem;line-height:1.65}
+  footer .pa{color:var(--ink);font-weight:600;font-size:1.05rem}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+    background:var(--ink);color:var(--bg);font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.3);
+    opacity:0;transition:transform .25s ease,opacity .25s ease;z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .controls{position:static}
+    .hero-in{grid-template-columns:1fr;padding-top:40px;padding-bottom:38px;gap:28px}
+    .builder-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1><span class="pa">ਗੁਰਮੁਖੀ ਰੌਸ਼ਨੀ</span>Gurmukhi Light</h1>
+      <p class="lede">Post-ready captions in seconds. Pick a theme — New Year, Khalsa, Chardi Kala, Shaheedi, morning light, seva, mehnat — and get captions in Gurmukhi script with transliteration, English meaning, and hashtags. Tap copy, paste, post.</p>
+      <div class="hero-stats">
+        <span id="stat-captions">80 captions</span>
+        <span id="stat-themes">10 themes</span>
+        <span class="pa">ਪੰਜਾਬੀ · Gurmukhi · English</span>
+      </div>
+    </div>
+    <div class="today" aria-label="Today's caption">
+      <div class="label">Aaj di caption · Today</div>
+      <p class="line serif-pa" id="today-line"></p>
+      <p class="trans" id="today-trans"></p>
+      <p class="eng" id="today-eng"></p>
+      <button class="btn btn-light" id="today-copy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Copy post-ready
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <aside class="panel controls" aria-label="Caption options">
+      <h2 class="pa">ਥੀਮ ਚੁਣੋ</h2>
+      <p class="sub">Choose a theme, set your format, then generate. Every caption copies exactly as shown.</p>
+
+      <span class="field-label" id="theme-label">Theme</span>
+      <div class="chips" id="theme-chips" role="group" aria-labelledby="theme-label"></div>
+
+      <label class="field-label" for="search">Search the library</label>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="search" placeholder="Try “roshni”, “ਸੇਵਾ”, “hope”…" autocomplete="off">
+      </div>
+
+      <span class="field-label">Copy format</span>
+      <div class="toggles">
+        <label class="toggle"><span>Transliteration<small>Roman Punjabi, e.g. “Chardi Kala”</small></span><input type="checkbox" id="opt-trans" checked></label>
+        <label class="toggle"><span>English meaning<small>Translation under the caption</small></span><input type="checkbox" id="opt-eng" checked></label>
+        <label class="toggle"><span>Emoji<small>One fitting emoji per caption</small></span><input type="checkbox" id="opt-emoji" checked></label>
+        <label class="toggle"><span>Hashtags<small>Theme tags, ready for Instagram</small></span><input type="checkbox" id="opt-tags" checked></label>
+      </div>
+
+      <button class="btn btn-kesari generate" id="generate" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+        <span class="pa">ਨਵੀਆਂ ਕੈਪਸ਼ਨਾਂ</span>&nbsp;· Generate
+      </button>
+      <div class="fav-row">
+        <button class="btn btn-ghost" id="fav-filter" type="button" aria-pressed="false">♥ Favorites (<span id="fav-count">0</span>)</button>
+        <button class="btn btn-ghost" id="fav-download" type="button">Download .txt</button>
+      </div>
+    </aside>
+
+    <section aria-label="Generated captions">
+      <div class="results-head">
+        <h2 id="results-title">Captions</h2>
+        <p id="results-count" role="status"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="pa">ਕੋਈ ਕੈਪਸ਼ਨ ਨਹੀਂ ਮਿਲੀ</span>
+        <span id="empty-text">No captions match. Try another theme or clear the search.</span>
+      </div>
+      <div class="more-row">
+        <button class="btn btn-ghost" id="more" type="button">Show more captions</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="builder panel" aria-label="Build your own caption">
+    <h2 class="section-title"><span class="pa">ਆਪਣੀ ਲਾਈਨ ਬਣਾਓ</span> · Build your own</h2>
+    <p class="sub" style="color:var(--muted);margin:4px 0 0;line-height:1.55">Write your own Gurmukhi line — or tap the letters below if you don't have a Punjabi keyboard — add transliteration and meaning, and copy it post-ready with hashtags.</p>
+    <div class="builder-grid">
+      <div>
+        <label class="field-label" for="own-line" style="margin-top:0">Your Gurmukhi line</label>
+        <textarea id="own-line" class="pa" placeholder="ਇੱਥੇ ਆਪਣੀ ਲਾਈਨ ਲਿਖੋ…" lang="pa"></textarea>
+        <div class="kbd pa" id="kbd" aria-label="Gurmukhi letter pad"></div>
+        <p class="hint">Tip: tap a letter, then a matra (ਾ ਿ ੀ ੁ ੂ ੇ ੈ ੋ ੌ) to build syllables — e.g. ਚ + ੜ + ੍ਹ + ਦ + ੀ = ਚੜ੍ਹਦੀ.</p>
+        <label class="field-label" for="own-trans">Transliteration (optional)</label>
+        <input type="text" id="own-trans" placeholder="e.g. Chardi Kala hamesha" autocomplete="off">
+        <label class="field-label" for="own-eng">English meaning (optional)</label>
+        <input type="text" id="own-eng" placeholder="e.g. Ever-rising spirits, always" autocomplete="off">
+        <label class="field-label" for="own-theme">Hashtag theme</label>
+        <div class="chips" id="own-theme-chips" role="group" aria-label="Hashtag theme"></div>
+      </div>
+      <div>
+        <span class="field-label" style="margin-top:0">Post preview</span>
+        <div class="preview" id="own-preview"><span class="placeholder">Your post-ready caption will appear here…</span></div>
+        <button class="btn btn-kesari" id="own-copy" type="button" style="margin-top:16px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Copy my caption
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="pa">ਸਰਬੱਤ ਦਾ ਭਲਾ</span> — welfare of all.<br>
+    <strong>Gurmukhi Light</strong> — a free tool for Punjabi creators: Gurmukhi captions with transliteration and meaning, so the script travels as far as the photo does. Favorites live in this session only — download them as a .txt to keep them.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var THEMES = {
+  chardi:   {pa:"ਚੜ੍ਹਦੀ ਕਲਾ", en:"Chardi Kala", emoji:"🌅", tags:["#ChardiKala","#Waheguru","#Punjabi","#Gurmukhi"]},
+  newyear:  {pa:"ਨਵਾਂ ਸਾਲ", en:"New Year", emoji:"🎆", tags:["#NewYear","#NavaSaal","#ChardiKala","#Punjabi","#Gurmukhi"]},
+  khalsa:   {pa:"ਖਾਲਸਾ", en:"Khalsa", emoji:"🙏", tags:["#Khalsa","#Waheguru","#ChardiKala","#Punjabi","#Gurmukhi"]},
+  shaheedi: {pa:"ਸ਼ਹੀਦੀ", en:"Shaheedi", emoji:"🕯️", tags:["#Shaheedi","#ShaheediWeek","#ChhoteSahibzade","#Waheguru","#Gurmukhi"]},
+  roshni:   {pa:"ਰੌਸ਼ਨੀ", en:"Light", emoji:"✨", tags:["#Roshni","#ChardiKala","#Punjabi","#Gurmukhi"]},
+  saver:    {pa:"ਸਵੇਰ", en:"Morning", emoji:"🌄", tags:["#Saver","#GoodMorning","#ChardiKala","#Punjabi","#Gurmukhi"]},
+  shukrana: {pa:"ਸ਼ੁਕਰਾਨਾ", en:"Gratitude", emoji:"🙏", tags:["#Shukrana","#Waheguru","#Gratitude","#Punjabi","#Gurmukhi"]},
+  seva:     {pa:"ਸੇਵਾ", en:"Seva", emoji:"🧡", tags:["#Seva","#SarbatDaBhala","#Waheguru","#Punjabi","#Gurmukhi"]},
+  mehnat:   {pa:"ਮਿਹਨਤ", en:"Hard work", emoji:"💪", tags:["#Mehnat","#Motivation","#ChardiKala","#Punjabi","#Gurmukhi"]},
+  shanti:   {pa:"ਸ਼ਾਂਤੀ", en:"Peace", emoji:"🌿", tags:["#Shanti","#Simran","#Waheguru","#Punjabi","#Gurmukhi"]}
+};
+
+/* [theme, gurmukhi, transliteration, english] */
+var RAW = [
+["chardi","ਚੜ੍ਹਦੀ ਕਲਾ, ਹਰ ਸਵੇਰ ਨਵੀਂ ਰੌਸ਼ਨੀ","Chardi Kala, har sawer naveen roshni","Chardi Kala — new light every morning."],
+["chardi","ਖਾਲਸਾ ਨਿਰਭਉ, ਚੜ੍ਹਦੀ ਕਲਾ ਵਿਚ ਰਹੇ","Khalsa nirbhau, Chardi Kala vich rahe","May the Khalsa remain fearless, in ever-rising spirits."],
+["chardi","ਹਰ ਦਿਨ ਚੜ੍ਹਦੀ ਕਲਾ, ਹਰ ਪਲ ਸ਼ੁਕਰਾਨਾ","Har din Chardi Kala, har pal shukrana","Every day in rising spirits, every moment in gratitude."],
+["chardi","ਡਿੱਗ ਕੇ ਵੀ ਉੱਠਣਾ ਹੀ ਚੜ੍ਹਦੀ ਕਲਾ ਹੈ","Digg ke vi uthna hi Chardi Kala hai","To rise even after falling — that is Chardi Kala."],
+["chardi","ਮਨ ਚੜ੍ਹਦੀ ਕਲਾ ਵਿਚ, ਰਾਹ ਆਪੇ ਬਣ ਜਾਂਦੇ ਨੇ","Mann Chardi Kala vich, raah aape ban jande ne","When the mind stays in Chardi Kala, paths make themselves."],
+["chardi","ਚੜ੍ਹਦੀ ਕਲਾ ਦਾ ਸੁਨੇਹਾ, ਹਰ ਦਿਲ ਤੱਕ ਪਹੁੰਚੇ","Chardi Kala da suneha, har dil takk pahunche","May the message of Chardi Kala reach every heart."],
+["chardi","ਅੱਜ ਵੀ ਚੜ੍ਹਦੀ ਕਲਾ, ਕੱਲ੍ਹ ਵੀ ਚੜ੍ਹਦੀ ਕਲਾ","Ajj vi Chardi Kala, kallh vi Chardi Kala","Today in Chardi Kala, tomorrow in Chardi Kala too."],
+["chardi","ਹੌਸਲਾ ਬੁਲੰਦ, ਚੜ੍ਹਦੀ ਕਲਾ ਹਮੇਸ਼ਾ","Hausla buland, Chardi Kala hamesha","Spirits high, Chardi Kala always."],
+
+["newyear","ਨਵਾਂ ਸਾਲ, ਨਵੀਂ ਚੜ੍ਹਦੀ ਕਲਾ","Navaan saal, naveen Chardi Kala","New year, renewed Chardi Kala — ever-rising spirits."],
+["newyear","ਵਾਹਿਗੁਰੂ ਜੀ ਸਭ ਨੂੰ ਸਿਹਤ, ਸ਼ਾਂਤੀ ਤੇ ਚੜ੍ਹਦੀ ਕਲਾ ਬਖਸ਼ਣ","Waheguru Ji sabh nu sehat, shaanti te Chardi Kala bakhshan","May Waheguru bless everyone with health, peace, and Chardi Kala."],
+["newyear","ਪਿਛਲੇ ਸਾਲ ਦਾ ਸ਼ੁਕਰਾਨਾ, ਨਵੇਂ ਸਾਲ ਦੀ ਆਸ","Pichhle saal da shukrana, navein saal di aas","Gratitude for the year gone by, hope for the year ahead."],
+["newyear","ਨਵਾਂ ਸਾਲ, ਨਵੀਂ ਸਵੇਰ, ਨਵੀਂ ਰੌਸ਼ਨੀ","Navaan saal, naveen sawer, naveen roshni","New year, new morning, new light."],
+["newyear","ਨਵੇਂ ਸਾਲ ਵਿਚ ਸੇਵਾ, ਸਿਮਰਨ ਤੇ ਸਰਬੱਤ ਦਾ ਭਲਾ","Navein saal vich seva, simran te sarbat da bhala","In the new year: service, remembrance, and welfare of all."],
+["newyear","ਬੀਤੇ ਸਾਲ ਦੀਆਂ ਯਾਦਾਂ, ਆਉਣ ਵਾਲੇ ਸਾਲ ਦੀਆਂ ਦੁਆਵਾਂ","Beete saal diyan yaadaan, aaun wale saal diyan duaavaan","Memories of the year past, prayers for the year to come."],
+["newyear","ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ — ਹਰ ਦਿਨ ਚੜ੍ਹਦੀ ਕਲਾ","Navaan saal mubarak — har din Chardi Kala","Happy New Year — Chardi Kala every day."],
+["newyear","ਨਵੇਂ ਸਾਲ ਦਾ ਸੰਕਲਪ: ਮਿਹਨਤ, ਸਬਰ ਤੇ ਸ਼ੁਕਰਾਨਾ","Navein saal da sankalp: mehnat, sabar te shukrana","A new-year resolve: hard work, patience, and gratitude."],
+
+["khalsa","ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਿਹ","Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh","The Khalsa belongs to Waheguru; victory belongs to Waheguru."],
+["khalsa","ਨਿਰਭਉ ਨਿਰਵੈਰ, ਚੜ੍ਹਦੀ ਕਲਾ ਹਮੇਸ਼ਾ","Nirbhau nirvair, Chardi Kala hamesha","Without fear, without enmity, in Chardi Kala always."],
+["khalsa","ਖਾਲਸਾ ਸਾਜਿਆ, ਰੌਸ਼ਨੀ ਵਧੀ","Khalsa saajia, roshni vadhi","The Khalsa was created, and the light grew."],
+["khalsa","ਸਿਰ ਦਿੱਤਾ, ਸਿਦਕ ਨਾ ਛੱਡਿਆ","Sir ditta, sidak na chhaddia","Gave the head, never gave up faith."],
+["khalsa","ਖਾਲਸੇ ਦੀ ਸ਼ਾਨ, ਸੇਵਾ ਤੇ ਸਿਮਰਨ","Khalse di shaan, seva te simran","The glory of the Khalsa: service and remembrance."],
+["khalsa","ਦਸਤਾਰ ਸਜੀ, ਸਿਰ ਉੱਚਾ ਰਿਹਾ","Dastaar saji, sir uchcha riha","The turban adorned, the head held high."],
+["khalsa","ਰਾਜ ਕਰੇਗਾ ਖਾਲਸਾ, ਆਕੀ ਰਹੇ ਨ ਕੋਇ","Raj karega Khalsa, aaki rahe na koi","The Khalsa shall rule; none shall remain defiant."],
+["khalsa","ਸਵਾ ਲੱਖ ਸੇ ਏਕ ਲੜਾਊਂ, ਤਭੈ ਗੋਬਿੰਦ ਸਿੰਘ ਨਾਮ ਕਹਾਊਂ","Sava lakh se ek ladaun, tabhai Gobind Singh naam kahaun","I shall make one fight a hundred and twenty-five thousand — then may I be called Gobind Singh."],
+
+["shaheedi","ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੀ ਸ਼ਹਾਦਤ ਨੂੰ ਕੋਟਿ ਕੋਟਿ ਪ੍ਰਣਾਮ","Chhote Sahibzadeyan di shahadat nu koti koti pranaam","Countless salutations to the martyrdom of the younger Sahibzade."],
+["shaheedi","ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ ਤੇ ਬਾਬਾ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ — ਛੋਟੀ ਉਮਰ, ਅਡੋਲ ਸਿਦਕ","Baba Zorawar Singh Ji te Baba Fateh Singh Ji — chhoti umar, adol sidak","Baba Zorawar Singh Ji and Baba Fateh Singh Ji — young in age, unshaken in faith."],
+["shaheedi","ਧਰਮ ਲਈ ਜਾਨ ਵਾਰੀ, ਪਰ ਸਿਰ ਨਾ ਝੁਕਾਇਆ","Dharam layi jaan vaari, par sir na jhukaia","They gave their lives for faith, but never bowed their heads."],
+["shaheedi","ਸਰਹੰਦ ਦਾ ਠੰਡਾ ਬੁਰਜ, ਸਿਦਕ ਦੀ ਗਰਮੀ ਅੱਜ ਵੀ ਜਿਉਂਦੀ ਹੈ","Sirhind da Thanda Burj, sidak di garmi ajj vi jiundi hai","The cold tower of Sirhind — the warmth of their steadfast faith still lives today."],
+["shaheedi","ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦਾ ਸਬਰ, ਸ਼ਹਾਦਤ ਦੀ ਸ਼ਾਨ","Mata Gujri Ji da sabar, shahadat di shaan","Mata Gujri Ji's patience — the glory of martyrdom."],
+["shaheedi","ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੀ ਚਮਕੌਰ ਵਿਚ ਸ਼ਹਾਦਤ ਨੂੰ ਪ੍ਰਣਾਮ","Vadde Sahibzadeyan di Chamkaur vich shahadat nu pranaam","Salutations to the martyrdom of the elder Sahibzade at Chamkaur."],
+["shaheedi","ਸਰਬੰਸ ਦਾਨੀ ਦਸ਼ਮੇਸ਼ ਪਿਤਾ ਨੂੰ ਕੋਟਿ ਕੋਟਿ ਪ੍ਰਣਾਮ","Sarbans Daani Dashmesh Pita nu koti koti pranaam","Countless salutations to Dashmesh Pita, who gave his entire family for the faith."],
+["shaheedi","ਪੋਹ ਦੀਆਂ ਠੰਢੀਆਂ ਰਾਤਾਂ, ਸਿਦਕ ਦੀਆਂ ਅਮਰ ਯਾਦਾਂ","Poh diyan thandian raatan, sidak diyan amar yaadaan","The cold nights of Poh, the immortal memories of steadfast faith."],
+
+["roshni","ਜਿੱਥੇ ਰੌਸ਼ਨੀ ਹੈ, ਉੱਥੇ ਆਸ ਹੈ","Jitthe roshni hai, utthe aas hai","Where there is light, there is hope."],
+["roshni","ਕੁਦਰਤ ਦੀ ਰੌਸ਼ਨੀ, ਰੂਹ ਦੀ ਖੁਸ਼ੀ","Kudrat di roshni, rooh di khushi","Nature's light, the soul's joy."],
+["roshni","ਹਨੇਰੇ ਵਿਚ ਵੀ ਰੌਸ਼ਨੀ ਲੱਭਣੀ ਸਿੱਖ","Hanere vich vi roshni labhni sikkh","Learn to find light even in darkness."],
+["roshni","ਦਿਲ ਵਿਚ ਰੌਸ਼ਨੀ, ਚਿਹਰੇ ਤੇ ਮੁਸਕਾਨ","Dil vich roshni, chehre te muskaan","Light in the heart, a smile on the face."],
+["roshni","ਛੋਟੀ ਜਿਹੀ ਰੌਸ਼ਨੀ ਵੀ ਹਨੇਰਾ ਮਿਟਾ ਦਿੰਦੀ ਹੈ","Chhoti jihee roshni vi hanera mita dindi hai","Even a small light can erase darkness."],
+["roshni","ਰੌਸ਼ਨੀ ਬਣੋ, ਕਿਸੇ ਦੀ ਸਵੇਰ ਬਣੋ","Roshni bano, kise di sawer bano","Be the light; be someone's morning."],
+["roshni","ਸੂਰਜ ਚੜ੍ਹਿਆ, ਆਸ ਜਾਗੀ","Sooraj charhia, aas jaagi","The sun rose, hope awoke."],
+["roshni","ਅੰਦਰ ਦੀ ਰੌਸ਼ਨੀ ਕਦੇ ਬੁਝਦੀ ਨਹੀਂ","Andar di roshni kade bujhdi nahi","The light within never goes out."],
+
+["saver","ਸਵੇਰ ਦੀ ਰੌਸ਼ਨੀ, ਦਿਲ ਦੀ ਸ਼ਾਂਤੀ","Sawer di roshni, dil di shaanti","Morning light, peace in the heart."],
+["saver","ਹਰ ਸਵੇਰ ਨਵੀਂ ਰੌਸ਼ਨੀ, ਹਰ ਦਿਨ ਨਵੀਂ ਆਸ","Har sawer naveen roshni, har din naveen aas","New light every morning, new hope every day."],
+["saver","ਅੰਮ੍ਰਿਤ ਵੇਲਾ, ਸਿਮਰਨ ਦਾ ਵੇਲਾ","Amrit vela, simran da vela","The ambrosial hours — the time of remembrance."],
+["saver","ਸਵੇਰ ਦਾ ਸ਼ੁਕਰਾਨਾ, ਦਿਨ ਦੀ ਸ਼ੁਰੂਆਤ","Sawer da shukrana, din di shuruaat","Morning gratitude, the start of the day."],
+["saver","ਚਾਹ ਦਾ ਕੱਪ, ਸਵੇਰ ਦੀ ਧੁੱਪ","Chaah da cup, sawer di dhupp","A cup of tea, morning sunshine."],
+["saver","ਨਵੀਂ ਸਵੇਰ, ਨਵਾਂ ਹੌਸਲਾ","Naveen sawer, nawaan hausla","New morning, new courage."],
+["saver","ਧੁੰਦ ਵਿਚੋਂ ਨਿਕਲਦੀ ਧੁੱਪ, ਸਵੇਰ ਦੀ ਸ਼ਾਨ","Dhund vichon nikaldi dhupp, sawer di shaan","Sunlight emerging through the fog — the glory of morning."],
+["saver","ਸਵੇਰੇ ਉੱਠ, ਵਾਹਿਗੁਰੂ ਦਾ ਨਾਂ ਲੈ","Sawere uthh, Waheguru da naan lai","Wake in the morning, take Waheguru's name."],
+
+["shukrana","ਜੋ ਮਿਲਿਆ, ਉਸਦਾ ਸ਼ੁਕਰਾਨਾ","Jo milia, usda shukrana","For whatever I received, gratitude."],
+["shukrana","ਸ਼ੁਕਰਾਨਾ ਹਰ ਸਾਹ ਦਾ","Shukrana har saah da","Gratitude for every breath."],
+["shukrana","ਰੱਬ ਦਾ ਸ਼ੁਕਰ, ਦਿਲ ਦਾ ਸਕੂਨ","Rabb da shukar, dil da sukoon","Thanks to God, peace to the heart."],
+["shukrana","ਘੱਟ ਵਿਚ ਵੀ ਸ਼ੁਕਰਾਨਾ, ਇਹੀ ਸੁਖ ਹੈ","Ghatt vich vi shukrana, ehi sukh hai","Gratitude even in little — that is contentment."],
+["shukrana","ਹਰ ਪਲ ਸ਼ੁਕਰਾਨਾ, ਹਰ ਦਿਨ ਮਿਹਰ","Har pal shukrana, har din mehar","Every moment gratitude, every day grace."],
+["shukrana","ਸ਼ੁਕਰ ਹੈ ਤੇਰਾ, ਵਾਹਿਗੁਰੂ","Shukar hai tera, Waheguru","Thank You, Waheguru."],
+["shukrana","ਜੋ ਹੈ, ਉਹੀ ਬਹੁਤ ਹੈ — ਸ਼ੁਕਰਾਨਾ","Jo hai, ohi bahut hai — shukrana","What I have is plenty — gratitude."],
+["shukrana","ਮਿਹਰ ਤੇਰੀ, ਸ਼ੁਕਰ ਮੇਰਾ","Mehar teri, shukar mera","Your grace, my gratitude."],
+
+["seva","ਸੇਵਾ ਵਿਚ ਹੀ ਸੁਖ ਹੈ","Seva vich hi sukh hai","In service lies contentment."],
+["seva","ਸਰਬੱਤ ਦਾ ਭਲਾ, ਸਭ ਦੀ ਖੈਰ","Sarbat da bhala, sabh di khair","Welfare of all, well-being for everyone."],
+["seva","ਹੱਥ ਸੇਵਾ ਵਿਚ, ਮਨ ਸਿਮਰਨ ਵਿਚ","Hathh seva vich, mann simran vich","Hands in service, mind in remembrance."],
+["seva","ਲੰਗਰ ਦੀ ਸੇਵਾ, ਦਿਲ ਦੀ ਖੁਸ਼ੀ","Langar di seva, dil di khushi","Serving in langar, joy in the heart."],
+["seva","ਵੰਡ ਛਕੋ, ਸਭ ਨਾਲ ਪਿਆਰ ਕਰੋ","Vand chhako, sabh naal pyaar karo","Share what you have, love everyone."],
+["seva","ਕਿਰਤ ਕਰੋ, ਨਾਮ ਜਪੋ, ਵੰਡ ਛਕੋ","Kirat karo, naam japo, vand chhako","Earn honestly, remember the Name, share with others."],
+["seva","ਸੇਵਾ ਕਰਨ ਵਾਲਾ ਕਦੇ ਛੋਟਾ ਨਹੀਂ ਹੁੰਦਾ","Seva karan wala kade chhota nahi hunda","One who serves is never small."],
+["seva","ਦੂਜੇ ਦੀ ਖੁਸ਼ੀ ਵਿਚ ਆਪਣੀ ਖੁਸ਼ੀ ਲੱਭੋ","Dooje di khushi vich aapni khushi labbho","Find your happiness in another's happiness."],
+
+["mehnat","ਮਿਹਨਤ ਕਦੇ ਵਿਅਰਥ ਨਹੀਂ ਜਾਂਦੀ","Mehnat kade vyarth nahi jaandi","Hard work never goes to waste."],
+["mehnat","ਅੱਜ ਦੀ ਮਿਹਨਤ, ਕੱਲ੍ਹ ਦੀ ਕਾਮਯਾਬੀ","Ajj di mehnat, kallh di kaamyaabi","Today's hard work, tomorrow's success."],
+["mehnat","ਹੌਲੀ ਹੌਲੀ ਹੀ ਸਹੀ, ਰੁਕਣਾ ਨਹੀਂ","Hauli hauli hi sahi, rukna nahi","Slowly is fine — just don't stop."],
+["mehnat","ਸੁਪਨੇ ਵੱਡੇ, ਮਿਹਨਤ ਉਸ ਤੋਂ ਵੱਡੀ","Supne vadde, mehnat us ton vaddi","Dreams big, hard work even bigger."],
+["mehnat","ਥੱਕ ਸਕਦੇ ਹਾਂ, ਪਰ ਹਾਰ ਨਹੀਂ ਮੰਨ ਸਕਦੇ","Thakk sakde haan, par haar nahi mann sakde","We may tire, but we cannot give up."],
+["mehnat","ਕਿਸਮਤ ਉਹਨਾਂ ਦੀ ਬਣਦੀ ਹੈ ਜੋ ਮਿਹਨਤ ਕਰਦੇ ਨੇ","Kismat ohnaa di bandi hai jo mehnat karde ne","Fortune is made by those who work hard."],
+["mehnat","ਇਕ ਦਿਨ ਮਿਹਨਤ ਰੰਗ ਲਿਆਏਗੀ","Ik din mehnat rang liaaegi","One day, hard work will bear fruit."],
+["mehnat","ਸ਼ੁਰੂਆਤ ਛੋਟੀ, ਮੰਜ਼ਿਲ ਵੱਡੀ","Shuruaat chhoti, manzil vaddi","A small start, a big destination."],
+
+["shanti","ਮਨ ਸ਼ਾਂਤ, ਤਾਂ ਸਭ ਸ਼ਾਂਤ","Mann shaant, taan sabh shaant","When the mind is calm, all is calm."],
+["shanti","ਸ਼ਾਂਤੀ ਅੰਦਰ ਹੈ, ਬਾਹਰ ਨਹੀਂ","Shaanti andar hai, baahar nahi","Peace is within, not outside."],
+["shanti","ਸਿਮਰਨ ਵਿਚ ਸ਼ਾਂਤੀ, ਸ਼ਾਂਤੀ ਵਿਚ ਸੁਖ","Simran vich shaanti, shaanti vich sukh","In remembrance, peace; in peace, contentment."],
+["shanti","ਹੌਲੀ ਸਾਹ ਲੈ, ਮਨ ਨੂੰ ਸ਼ਾਂਤ ਕਰ","Hauli saah lai, mann nu shaant kar","Breathe slowly, calm the mind."],
+["shanti","ਚੁੱਪ ਵਿਚ ਵੀ ਇਕ ਸਕੂਨ ਹੈ","Chupp vich vi ik sukoon hai","There is peace even in silence."],
+["shanti","ਦਿਲ ਦਾ ਸਕੂਨ ਸਭ ਤੋਂ ਵੱਡੀ ਦੌਲਤ ਹੈ","Dil da sukoon sabh ton vaddi daulat hai","Peace of heart is the greatest wealth."],
+["shanti","ਨਾ ਕੋ ਬੈਰੀ ਨਹੀ ਬਿਗਾਨਾ, ਸਗਲ ਸੰਗਿ ਹਮ ਕਉ ਬਨਿ ਆਈ","Na ko bairi nahi bigaana, sagal sang ham kau ban aai","No one is my enemy, no one a stranger; I get along with everyone."],
+["shanti","ਸ਼ਾਂਤ ਮਨ, ਰੌਸ਼ਨ ਰਾਹ","Shaant mann, roshan raah","Calm mind, bright path."]
+];
+
+var CAPTIONS = RAW.map(function(r,i){ return {id:i, theme:r[0], pa:r[1], trans:r[2], eng:r[3]}; });
+
+var state = {
+  theme:"all", query:"", shown:6, order:[], favOnly:false,
+  favorites:{}, ownTheme:"chardi"
+};
+
+function $(id){ return document.getElementById(id); }
+function opts(){
+  return { trans:$("opt-trans").checked, eng:$("opt-eng").checked,
+           emoji:$("opt-emoji").checked, tags:$("opt-tags").checked };
+}
+function formatCaption(c){
+  var o = opts(), t = THEMES[c.theme], lines = [];
+  lines.push(c.pa + (o.emoji ? " " + t.emoji : ""));
+  if(o.trans && c.trans) lines.push(c.trans);
+  if(o.eng && c.eng) lines.push("“" + c.eng + "”");
+  if(o.tags) lines.push("", t.tags.join(" "));
+  return lines.join("\n");
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; }
+  return a;
+}
+function pool(){
+  var q = state.query.trim().toLowerCase();
+  return CAPTIONS.filter(function(c){
+    if(state.favOnly && !state.favorites[c.id]) return false;
+    if(state.theme!=="all" && c.theme!==state.theme) return false;
+    if(q){
+      var hay = (c.pa+" "+c.trans+" "+c.eng+" "+THEMES[c.theme].en+" "+THEMES[c.theme].pa).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+}
+function reshuffle(){ state.order = shuffle(pool()); state.shown = 6; render(); }
+
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+}
+function copyText(text, btn){
+  function done(){
+    toast("Copied — ready to paste ✓");
+    if(btn){
+      var old = btn.innerHTML;
+      btn.classList.add("copied"); btn.textContent = "Copied ✓";
+      setTimeout(function(){ btn.classList.remove("copied"); btn.innerHTML = old; }, 1600);
+    }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("Copy didn't work here — long-press the caption to copy it."); }
+    document.body.removeChild(ta);
+  }
+}
+
+var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+var HEART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+
+function render(){
+  var o = opts(), grid = $("grid");
+  var visible = state.order.slice(0, state.shown);
+  grid.innerHTML = "";
+  visible.forEach(function(c){
+    var t = THEMES[c.theme];
+    var card = document.createElement("article"); card.className = "card";
+
+    var tag = document.createElement("span"); tag.className = "tag pa";
+    tag.textContent = t.pa + " · " + t.en;
+    card.appendChild(tag);
+
+    var g = document.createElement("p"); g.className = "gurmukhi serif-pa"; g.lang = "pa";
+    g.textContent = c.pa + (o.emoji ? " " + t.emoji : "");
+    card.appendChild(g);
+
+    if(o.trans){ var tr=document.createElement("p"); tr.className="trans"; tr.textContent=c.trans; card.appendChild(tr); }
+    if(o.eng){ var en=document.createElement("p"); en.className="eng"; en.textContent="“"+c.eng+"”"; card.appendChild(en); }
+    if(o.tags){ var tg=document.createElement("p"); tg.className="tags"; tg.textContent=t.tags.join(" "); card.appendChild(tg); }
+
+    var actions = document.createElement("div"); actions.className = "actions";
+    var copyBtn = document.createElement("button");
+    copyBtn.type="button"; copyBtn.className="btn copy";
+    copyBtn.innerHTML = COPY_ICON + " Copy caption";
+    copyBtn.setAttribute("aria-label","Copy caption: "+c.trans);
+    copyBtn.addEventListener("click", function(){ copyText(formatCaption(c), copyBtn); });
+
+    var heart = document.createElement("button");
+    heart.type="button"; heart.className="heart";
+    heart.innerHTML = HEART_ICON;
+    heart.setAttribute("aria-pressed", state.favorites[c.id] ? "true" : "false");
+    heart.setAttribute("aria-label", (state.favorites[c.id]?"Remove from":"Save to")+" favorites: "+c.trans);
+    heart.addEventListener("click", function(){
+      if(state.favorites[c.id]) delete state.favorites[c.id];
+      else { state.favorites[c.id]=true; toast("Saved to favorites ♥"); }
+      updateFavCount();
+      if(state.favOnly){ state.order = pool(); }
+      render();
+    });
+
+    actions.appendChild(copyBtn); actions.appendChild(heart);
+    card.appendChild(actions);
+    grid.appendChild(card);
+  });
+
+  var total = state.order.length;
+  $("empty").hidden = total !== 0;
+  if(total===0){
+    $("empty-text").textContent = state.favOnly
+      ? "No favorites yet — tap the heart on any caption to save it here."
+      : "No captions match. Try another theme or clear the search.";
+  }
+  $("more").style.display = state.shown < total ? "" : "none";
+  var themeName = state.favOnly ? "Favorites" : (state.theme==="all" ? "All themes" : THEMES[state.theme].en);
+  $("results-title").textContent = themeName;
+  $("results-count").textContent = total===0 ? "" :
+    "Showing " + Math.min(state.shown,total) + " of " + total + (total===1?" caption":" captions");
+}
+function updateFavCount(){
+  $("fav-count").textContent = Object.keys(state.favorites).length;
+}
+
+/* theme chips */
+function buildChips(container, includeAll, current, onPick){
+  container.innerHTML = "";
+  var keys = (includeAll?["all"]:[]).concat(Object.keys(THEMES));
+  keys.forEach(function(k){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip pa";
+    b.setAttribute("aria-pressed", current()===k ? "true":"false");
+    if(k==="all") b.innerHTML = 'ਸਭ<span class="en">All</span>';
+    else b.innerHTML = THEMES[k].pa + '<span class="en">'+THEMES[k].en+'</span>';
+    b.addEventListener("click", function(){ onPick(k); });
+    container.appendChild(b);
+  });
+}
+function refreshChips(){
+  buildChips($("theme-chips"), true, function(){return state.theme;}, function(k){
+    state.theme=k; state.favOnly=false; $("fav-filter").setAttribute("aria-pressed","false");
+    refreshChips(); reshuffle();
+  });
+  buildChips($("own-theme-chips"), false, function(){return state.ownTheme;}, function(k){
+    state.ownTheme=k; refreshChips(); renderOwn();
+  });
+}
+
+/* today's caption — same all day, changes tomorrow */
+(function(){
+  var now = new Date();
+  var dayNum = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+  var c = CAPTIONS[dayNum % CAPTIONS.length];
+  $("today-line").textContent = c.pa + " " + THEMES[c.theme].emoji;
+  $("today-trans").textContent = c.trans;
+  $("today-eng").textContent = "“" + c.eng + "”";
+  $("today-copy").addEventListener("click", function(){ copyText(formatCaption(c), this); });
+  $("stat-captions").textContent = CAPTIONS.length + " captions";
+  $("stat-themes").textContent = Object.keys(THEMES).length + " themes";
+})();
+
+$("generate").addEventListener("click", function(){ reshuffle(); toast("ਨਵੀਆਂ ਕੈਪਸ਼ਨਾਂ — fresh captions"); });
+$("more").addEventListener("click", function(){ state.shown += 6; render(); });
+$("search").addEventListener("input", function(){ state.query = this.value; state.order = pool(); state.shown = 6; render(); });
+["opt-trans","opt-eng","opt-emoji","opt-tags"].forEach(function(id){
+  $(id).addEventListener("change", function(){ render(); renderOwn(); });
+});
+$("fav-filter").addEventListener("click", function(){
+  state.favOnly = !state.favOnly;
+  this.setAttribute("aria-pressed", state.favOnly ? "true":"false");
+  state.order = pool(); state.shown = 6; render();
+});
+$("fav-download").addEventListener("click", function(){
+  var favs = CAPTIONS.filter(function(c){ return state.favorites[c.id]; });
+  if(!favs.length){ toast("No favorites yet — tap a heart first ♥"); return; }
+  var text = favs.map(formatCaption).join("\n\n———\n\n") + "\n";
+  var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gurmukhi-light-captions.txt";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("Downloaded " + favs.length + (favs.length===1?" caption":" captions"));
+});
+
+/* ---------- build your own ---------- */
+var LETTER_ROWS = [
+  ["ਅ","ਆ","ਇ","ਈ","ਉ","ਊ","ਏ","ਐ","ਓ","ਔ"],
+  ["ਸ","ਹ","ਕ","ਖ","ਗ","ਘ","ਙ","ਚ","ਛ","ਜ","ਝ","ਞ"],
+  ["ਟ","ਠ","ਡ","ਢ","ਣ","ਤ","ਥ","ਦ","ਧ","ਨ"],
+  ["ਪ","ਫ","ਬ","ਭ","ਮ","ਯ","ਰ","ਲ","ਵ","ੜ","ਸ਼","ਖ਼","ਗ਼","ਜ਼","ਫ਼","ਲ਼"],
+  ["ਾ","ਿ","ੀ","ੁ","ੂ","ੇ","ੈ","ੋ","ੌ","ੰ","ਂ","ੱ","੍","਼","।",","," "]
+];
+(function buildKbd(){
+  var kbd = $("kbd");
+  LETTER_ROWS.forEach(function(row){
+    row.forEach(function(ch){
+      var b = document.createElement("button");
+      b.type="button"; b.textContent = ch===" " ? "␣" : ch;
+      b.setAttribute("aria-label", ch===" " ? "Insert space" : "Insert "+ch);
+      b.addEventListener("click", function(){
+        var ta = $("own-line");
+        var start = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+        var end = ta.selectionEnd == null ? ta.value.length : ta.selectionEnd;
+        ta.value = ta.value.slice(0,start) + ch + ta.value.slice(end);
+        ta.focus();
+        var pos = start + ch.length;
+        try{ ta.setSelectionRange(pos,pos); }catch(e){}
+        renderOwn();
+      });
+      kbd.appendChild(b);
+    });
+    var sep = document.createElement("span"); sep.className="sep"; kbd.appendChild(sep);
+  });
+  var back = document.createElement("button");
+  back.type="button"; back.textContent="⌫"; back.setAttribute("aria-label","Delete last character");
+  back.addEventListener("click", function(){
+    var ta=$("own-line"); ta.value = ta.value.slice(0,-1); ta.focus(); renderOwn();
+  });
+  kbd.appendChild(back);
+})();
+
+function ownText(){
+  var line = $("own-line").value.trim();
+  if(!line) return "";
+  var o = opts(), t = THEMES[state.ownTheme], lines = [];
+  lines.push(line + (o.emoji ? " " + t.emoji : ""));
+  var trans = $("own-trans").value.trim(), eng = $("own-eng").value.trim();
+  if(o.trans && trans) lines.push(trans);
+  if(o.eng && eng) lines.push("“" + eng + "”");
+  if(o.tags) lines.push("", t.tags.join(" "));
+  return lines.join("\n");
+}
+function renderOwn(){
+  var text = ownText(), prev = $("own-preview");
+  if(text){ prev.textContent = text; }
+  else prev.innerHTML = '<span class="placeholder">Your post-ready caption will appear here…</span>';
+}
+["own-line","own-trans","own-eng"].forEach(function(id){
+  $(id).addEventListener("input", renderOwn);
+});
+$("own-copy").addEventListener("click", function(){
+  var text = ownText();
+  if(!text){ toast("Write your line first — or tap the letters above"); $("own-line").focus(); return; }
+  copyText(text, this);
+});
+
+refreshChips();
+reshuffle();
+renderOwn();
+</script>
+</body>
+</html>
